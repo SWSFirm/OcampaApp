@@ -1,0 +1,16 @@
+
+
+Ocampa is a fun letterhead processing app i created to hel in situations where some one finds them selves writing up documents that need thier own letter head details, so i was like what if i couls save some one that is allways finding them selves typing up documents that need leatter heads, what if i could save themone second of time in a high traffic situation or place of business like a scretary in an office, internet caffe that is writing up documents fro custoners and even a business center that has found it self in the same high customer traffic situation by like i said saving one second of time in the business day
+
+features
+ has got a
+
+add details menu for a specific business/company like email number address , business name and logo
+
+select business details list e.g. constant printing of documents for westwood corporation llc
+
+export letter head info to microsoft word and continue from there
+
+wel hats what ocampa is about a letter head processor that saves you one second of time you add the business information and generate letter heads in your word document
+
+pleas have fun saving 1 second of time and printing out awesome letter heads for your documents

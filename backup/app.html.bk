@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ocampa Letterhead Processor Workspace - Customize, preview and export your business letterheads to Word.">
+    <title>Ocampa Workspace | Letterhead Processor</title>
+    
+    <!-- Poppins Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+    
+    <!-- docx CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.2.4/build/index.umd.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="images/logo.png" alt="Ocampa Logo" class="brand-logo-img">
+                <span class="logo-text">OCAMPA</span>
+                <span class="logo-tag">Workspace</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link"><i data-lucide="home" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> Back to Home</a>
+            </nav>
+            <div class="header-actions">
+                <span class="saving-tag">
+                    <i data-lucide="zap"></i> Saving 1s/doc
+                </span>
+                <a href="index.html" class="btn btn-secondary btn-sm"><i data-lucide="home"></i> Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Space offset for fixed header -->
+    <div style="height: 80px;"></div>
+
+    <!-- Application Workspace -->
+    <main class="app-workspace" id="workspace" style="padding-top: 40px;">
+        <div class="workspace-container">
+            
+            <!-- Left Panel: Registry & Form Editor -->
+            <section class="control-panel">
+                
+                <!-- Business Directory -->
+                <div class="panel-card registry-card">
+                    <div class="card-header">
+                        <h2><i data-lucide="folder-open"></i> Business Registry</h2>
+                        <button class="btn btn-text btn-sm" id="btn-add-business" title="Add new business profile">
+                            <i data-lucide="plus-circle"></i> Add New
+                        </button>
+                    </div>
+                    <div class="business-list" id="business-list">
+                        <!-- Dynamic businesses populated by JavaScript -->
+                        <div class="business-item skeleton"></div>
+                        <div class="business-item skeleton"></div>
+                    </div>
+                </div>
+
+                <!-- Business Editor Form -->
+                <div class="panel-card form-card">
+                    <div class="card-header">
+                        <h2><i data-lucide="edit-3"></i> Profile Settings</h2>
+                        <span class="badge" id="selected-profile-badge">Drafting</span>
+                    </div>
+                    <form id="business-form" class="editor-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="input-name"><i data-lucide="building-2"></i> Business Name</label>
+                                <input type="text" id="input-name" placeholder="e.g., Westwood Corporation LLC" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="input-phone1"><i data-lucide="phone"></i> Primary Phone</label>
+                                <input type="tel" id="input-phone1" placeholder="e.g., +1 555-0199" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="input-phone2"><i data-lucide="smartphone"></i> Secondary Phone (Optional)</label>
+                                <input type="tel" id="input-phone2" placeholder="e.g., +1 555-0122">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="input-email"><i data-lucide="mail"></i> Email Address</label>
+                                <input type="email" id="input-email" placeholder="e.g., contact@westwood.com" required>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="input-address"><i data-lucide="map-pin"></i> Physical Address</label>
+                                <input type="text" id="input-address" placeholder="e.g., 456 Business Rd, New York, NY" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label><i data-lucide="image"></i> Logo Options</label>
+                                <div class="logo-selector-wrapper">
+                                    <div class="file-upload-btn">
+                                        <input type="file" id="input-logo-file" accept="image/*">
+                                        <i data-lucide="upload-cloud"></i>
+                                        <span>Upload Logo</span>
+                                    </div>
+                                    <span class="logo-or">OR</span>
+                                    <div class="preset-logos" id="preset-logos-container">
+                                        <!-- Preset options will be injected dynamically -->
+                                    </div>
+                                </div>
+                                <div id="logo-preview-badge" class="logo-preview-badge hidden">
+                                    <span class="badge-text">Custom Logo Selected</span>
+                                    <button type="button" id="btn-remove-logo" class="btn-remove-icon"><i data-lucide="x"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Panel: Live Document Previewer & Exporter -->
+            <section class="preview-panel">
+                
+                <!-- Toolbar for layouts & options -->
+                <div class="toolbar-card">
+                    <div class="toolbar-header">
+                        <h2><i data-lucide="layout-template"></i> Choose Layout</h2>
+                    </div>
+                    <div class="template-selector-grid">
+                        <button class="template-option active" data-template="modern">
+                            <div class="tmpl-preview modern-tmpl"></div>
+                            <span>Modern Header</span>
+                        </button>
+                        <button class="template-option" data-template="minimalist">
+                            <div class="tmpl-preview minimalist-tmpl"></div>
+                            <span>Minimalist</span>
+                        </button>
+                        <button class="template-option" data-template="split">
+                            <div class="tmpl-preview split-tmpl"></div>
+                            <span>Elegant Split</span>
+                        </button>
+                        <button class="template-option" data-template="bottom-bar">
+                            <div class="tmpl-preview bottom-bar-tmpl"></div>
+                            <span>Bottom Details</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Letterhead Word Sheet -->
+                <div class="document-viewer">
+                    <div class="document-shadow-container">
+                        <!-- Simulated Word Doc Margin Rulers -->
+                        <div class="document-header-ruler">
+                            <div class="ruler-line"></div>
+                            <span class="ruler-title"><i data-lucide="eye"></i> Real-time Word Page Preview</span>
+                        </div>
+                        
+                        <!-- The actual page simulating A4 Word document -->
+                        <div class="word-page-a4" id="word-page-preview">
+                            <!-- Letterhead structure will be rendered here dynamically -->
+                            <div class="letterhead-header-container" id="letterhead-header">
+                                <!-- Dynamic Render -->
+                            </div>
+                            
+                            <!-- Dummy Document Body Content -->
+                            <div class="dummy-doc-body">
+                                <div class="dummy-subject">SUBJECT: CONFIRMATION OF LETTERHEAD DETAILS</div>
+                                <p>To Whom It May Concern,</p>
+                                <p>This document serves as a simulation of a processed Microsoft Word letterhead produced by the <strong>Ocampa Engine</strong>. The spacing, alignment, margins, and content layout have been dynamically structured to match professional word processor formatting guidelines.</p>
+                                <p>When you click the export button below, this exact letterhead composition is parsed and packaged into a native OpenXML `.docx` file, saving you manual re-typing and layout configuration steps in high-traffic administrative workflows.</p>
+                                <br>
+                                <div class="dummy-signature">
+                                    <p>Best Regards,</p>
+                                    <div class="signature-line"></div>
+                                    <p><strong>Administrative Specialist</strong></p>
+                                    <p>Ocampa User Interface Integration</p>
+                                </div>
+                            </div>
+
+                            <div class="letterhead-footer-container" id="letterhead-footer">
+                                <!-- Dynamic Render for bottom details if templates use it -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export / Download Action -->
+                <div class="action-card">
+                    <button class="btn btn-primary btn-block btn-lg" id="btn-export">
+                        <i data-lucide="file-word"></i> Export Letterhead to Microsoft Word
+                    </button>
+                    <p class="export-hint">
+                        <i data-lucide="info"></i> Generates a native `.docx` document editable in Word, LibreOffice, and Google Docs.
+                    </p>
+                </div>
+
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Ocampa Letterhead Processor. Created to save one second in the busy day.</p>
+            <div class="footer-badge">
+                <i data-lucide="check-circle-2"></i> Designed with Poppins Typography
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons on page load
+        lucide.createIcons();
+    </script>
+</body>
+</html>
